@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>marmar shopping</title>
+  <style>
+    :root{
+      --pink:#ff4fa3;
+      --pink-2:#ff7ac1;
+      --black:#0f0f12;
+      --black-2:#1a1a22;
+      --white:#ffffff;
+      --blue:#1e90ff;
+      --blue-2:#6cb8ff;
+      --text:#14141a;
+      --muted:#6b7280;
+      --glass:rgba(255,255,255,.78);
+      --shadow:0 18px 50px rgba(0,0,0,.16);
+      --shadow-soft:0 10px 25px rgba(0,0,0,.10);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,79,163,.22), transparent 28%),
+        radial-gradient(circle at top right, rgba(30,144,255,.18), transparent 26%),
+        linear-gradient(180deg,#fff,#f6f7fb 35%,#eef1f7);
+      min-height:100vh;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:60;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 20px;
+      background:linear-gradient(90deg,var(--pink),#111);
+      color:#fff;
+      box-shadow:var(--shadow);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:28px;
+      font-weight:900;
+      letter-spacing:.4px;
+    }
+
+    .brand-badge{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,#fff,rgba(255,255,255,.3));
+      color:#111;
+      font-weight:900;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);
+    }
+
+    .menu-wrap{position:relative}
+    .dots{
+      width:46px;
+      height:46px;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,.14);
+      color:#fff;
+      font-size:28px;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .dots:hover{transform:translateY(-1px);background:rgba(255,255,255,.22)}
+
+    .dropdown{
+      display:none;
+      position:absolute;
+      right:0;
+      top:56px;
+      background:#111;
+      color:#fff;
+      border-radius:18px;
+      overflow:hidden;
+      min-width:240px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(14px);
+    }
+    .dropdown button,.dropdown a{
+      width:100%;
+      display:block;
+      padding:14px 16px;
+      background:none;
+      border:none;
+      color:#fff;
+      text-align:right;
+      cursor:pointer;
+      text-decoration:none;
+      font-size:15px;
+    }
+    .dropdown button:hover,.dropdown a:hover{background:#222}
+
+    .tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      padding:16px 18px;
+      position:sticky;
+      top:78px;
+      z-index:50;
+      backdrop-filter:blur(18px);
+      background:rgba(255,255,255,.78);
+      border-bottom:1px solid rgba(0,0,0,.05);
+    }
+
+    .tab{
+      border:none;
+      border-radius:999px;
+      padding:12px 18px;
+      cursor:pointer;
+      font-size:15px;
+      font-weight:700;
+      color:#2c2f36;
+      background:#eef1f6;
+      transition:.2s ease;
+    }
+    .tab:hover{transform:translateY(-1px)}
+    .tab.active{
+      background:linear-gradient(135deg,var(--pink),var(--pink-2));
+      color:#fff;
+      box-shadow:0 10px 20px rgba(255,79,163,.25);
+    }
+
+    .page{display:none;padding:22px}
+    .page.active{display:block}
+
+    .hero{
+      max-width:1240px;
+      margin:0 auto 18px auto;
+      padding:28px;
+      border-radius:30px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.72)),
+        radial-gradient(circle at top right, rgba(255,79,163,.18), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(30,144,255,.14), transparent 28%);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.65);
+    }
+
+    .hero h1{
+      margin:0 0 10px 0;
+      font-size:34px;
+      line-height:1.1;
+    }
+
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:16px;
+      max-width:720px;
+      line-height:1.8;
+    }
+
+    .section-title{
+      max-width:1240px;
+      margin:0 auto 14px auto;
+      font-size:27px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+
+    .grid{
+      max-width:1240px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      overflow:hidden;
+      border-radius:28px;
+      background:rgba(255,255,255,.82);
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(255,255,255,.7);
+      transition:.25s ease;
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow);
+    }
+
+    .thumb{
+      position:relative;
+      height:240px;
+      overflow:hidden;
+    }
+
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.01);
+    }
+
+    .tag{
+      position:absolute;
+      top:14px;
+      right:14px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(0,0,0,.55);
+      color:#fff;
+      font-size:12px;
+      font-weight:700;
+      backdrop-filter:blur(10px);
+    }
+
+    .content{
+      padding:16px;
+    }
+
+    .name{
+      font-size:20px;
+      font-weight:800;
+      margin:0 0 8px;
+      line-height:1.3;
+    }
+
+    .price{
+      margin:0 0 10px;
+      color:#15803d;
+      font-weight:900;
+      font-size:18px;
+    }
+
+    .desc{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+      min-height:48px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+
+    .actions button,.primary,.danger,.mini{
+      border:none;
+      border-radius:14px;
+      padding:11px 14px;
+      cursor:pointer;
+      font-weight:800;
+      transition:.2s ease;
+    }
+
+    .actions button:hover,.primary:hover,.danger:hover,.mini:hover{transform:translateY(-1px)}
+
+    .cart-btn{
+      background:linear-gradient(135deg,var(--pink),var(--pink-2));
+      color:#fff;
+      flex:1;
+    }
+    .comment-btn{
+      background:#eef1f6;
+      color:#1f2937;
+    }
+
+    .field, .admin-row input,.admin-row select,.admin-row textarea,.cart-box input{
+      width:100%;
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:14px;
+      outline:none;
+      background:#fff;
+      transition:.2s ease;
+    }
+    .field:focus,.admin-row input:focus,.admin-row select:focus,.admin-row textarea:focus,.cart-box input:focus{
+      border-color:rgba(255,79,163,.55);
+      box-shadow:0 0 0 4px rgba(255,79,163,.10);
+    }
+
+    .comments{
+      margin-top:10px;
+      background:linear-gradient(180deg,#fafafa,#f5f7fb);
+      border-radius:16px;
+      padding:10px 12px;
+      min-height:48px;
+      font-size:14px;
+      color:#333;
+      border:1px solid #eef0f5;
+      line-height:1.65;
+    }
+
+    .bg-men{background:#0d0d10;color:#fff}
+    .bg-women{background:#ffffff;color:#111}
+    .bg-kids{background:#1788f0;color:#fff}
+
+    .bg-men .hero{
+      background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      color:#fff;
+      border:1px solid rgba(255,255,255,.09);
+    }
+    .bg-men .section-title{color:#fff}
+    .bg-kids .hero{
+      background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.08));
+      color:#fff;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .bg-kids .section-title{color:#fff}
+    .bg-women .hero{
+      background:linear-gradient(135deg, #fff, #fff7fb);
+      color:#111;
+    }
+
+    .bg-men .card,.bg-kids .card{
+      background:rgba(255,255,255,.95);
+      color:#111;
+    }
+
+    .bg-women .card{
+      background:rgba(255,255,255,.95);
+      color:#111;
+    }
+
+    .cart-box,.admin-box{
+      max-width:1240px;
+      margin:0 auto;
+      background:rgba(255,255,255,.88);
+      border-radius:28px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.72);
+      color:#111;
+    }
+
+    .cart-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:12px 0;
+      border-bottom:1px solid #eceff4;
+    }
+    .cart-item:last-child{border-bottom:none}
+
+    .admin-row{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .admin-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+
+    .primary{
+      background:linear-gradient(135deg,var(--pink),var(--pink-2));
+      color:#fff;
+    }
+
+    .danger{
+      background:linear-gradient(135deg,#ef4444,#dc2626);
+      color:#fff;
+    }
+
+    .mini{
+      background:#eef1f6;
+      color:#111;
+      padding:9px 12px;
+      border-radius:12px;
+    }
+
+    .login-modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.62);
+      z-index:120;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      backdrop-filter:blur(8px);
+    }
+
+    .login-card{
+      width:min(440px,100%);
+      background:#fff;
+      border-radius:28px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+
+    .login-card h3{
+      margin:0 0 10px;
+      font-size:24px;
+    }
+
+    .login-card p{
+      margin:0 0 14px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .hidden{display:none !important}
+
+    .bg-men .tabs,.bg-kids .tabs,.bg-women .tabs{
+      background:rgba(255,255,255,.82);
+    }
+
+    @media (max-width:720px){
+      .brand{font-size:22px}
+      .hero h1{font-size:28px}
+      .tabs{top:78px}
+      .thumb{height:210px}
+      .page{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">M</div>
+      <div>marmar shopping</div>
+    </div>
+    <div class="menu-wrap">
+      <button class="dots" onclick="toggleMenu()">⋮</button>
+      <div class="dropdown" id="dropdown">
+        <button onclick="setLang('en')">English</button>
+        <button onclick="setLang('ar')">العربية</button>
+        <button onclick="openAdminLogin()">Admin Area</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-page="men" onclick="showPage('men', this)">رجالي</button>
+    <button class="tab" data-page="women" onclick="showPage('women', this)">حريمي</button>
+    <button class="tab" data-page="kids" onclick="showPage('kids', this)">أطفالي</button>
+    <button class="tab" data-page="cart" onclick="showPage('cart', this)">السلة</button>
+  </div>
+
+  <section id="men" class="page active bg-men">
+    <div class="hero">
+      <h1>Men's Collection</h1>
+      <p>Black-themed section for men’s products, designed with a premium dark look and clear pricing in Egyptian pounds.</p>
+    </div>
+    <div class="section-title">رجالي</div>
+    <div class="grid" id="menGrid"></div>
+  </section>
+
+  <section id="women" class="page bg-women">
+    <div class="hero">
+      <h1>Women's Collection</h1>
+      <p>Bright white layout for women’s products with elegant cards, comments under every item, and cart support.</p>
+    </div>
+    <div class="section-title">حريمي</div>
+    <div class="grid" id="womenGrid"></div>
+  </section>
+
+  <section id="kids" class="page bg-kids">
+    <div class="hero">
+      <h1>Kids Collection</h1>
+      <p>Blue-themed section for children’s products with a friendly, vibrant style and a clean shopping flow.</p>
+    </div>
+    <div class="section-title">أطفالي</div>
+    <div class="grid" id="kidsGrid"></div>
+  </section>
+
+  <section id="cart" class="page">
+    <div class="section-title">Cart</div>
+    <div class="cart-box">
+      <div id="cartList" style="color:#6b7280">No items yet.</div>
+      <div style="height:14px"></div>
+      <input id="buyerName" placeholder="Name / الاسم" />
+      <div style="height:10px"></div>
+      <input id="buyerPhone" placeholder="Phone / رقم التلفون" />
+      <div style="height:10px"></div>
+      <button class="primary" onclick="submitOrder()">Place Order / اطلب</button>
+    </div>
+  </section>
+
+  <section id="adminSection" class="page">
+    <div class="section-title">Admin Area</div>
+    <div class="admin-box">
+      <div class="admin-row">
+        <input id="pName" placeholder="Product name" />
+        <select id="pCat">
+          <option value="men">Men</option>
+          <option value="women">Women</option>
+          <option value="kids">Kids</option>
+        </select>
+        <input id="pPrice" type="number" placeholder="Price (EGP)" />
+        <input id="pImg" placeholder="Image URL" />
+      </div>
+      <div class="admin-row">
+        <textarea id="pDesc" placeholder="Description"></textarea>
+      </div>
+      <div class="admin-actions">
+        <button class="primary" onclick="addProduct()">Add Product</button>
+        <button class="danger" onclick="logoutAdmin()">Logout</button>
+      </div>
+      <div style="height:18px"></div>
+      <div id="adminProducts"></div>
+    </div>
+  </section>
+
+  <div class="login-modal" id="loginModal">
+    <div class="login-card">
+      <h3>Admin Login</h3>
+      <p>Enter the admin password to access the protected management area.</p>
+      <input id="adminPass" class="field" type="password" placeholder="Password" />
+      <div class="controls">
+        <button class="primary" onclick="checkAdmin()">Enter</button>
+        <button class="danger" onclick="closeLogin()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = 'Mina4XFelo';
+    let currentLang = 'en';
+    let adminOpen = false;
+    let cart = [];
+
+    let products = {
+      men: [
+        {id:1,name:'Black Jacket',price:1250,desc:'Stylish everyday jacket with a premium finish.',img:'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80',comments:[]},
+        {id:2,name:'Classic Shoes',price:980,desc:'Comfortable and elegant for daily wear.',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80',comments:[]},
+        {id:3,name:'Luxury Watch',price:2150,desc:'A clean modern look with a refined style.',img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=80',comments:[]}
+      ],
+      women: [
+        {id:1,name:'Elegant Dress',price:1450,desc:'Modern and classy for special occasions.',img:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80',comments:[]},
+        {id:2,name:'Handbag',price:890,desc:'Chic and practical with a polished design.',img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80',comments:[]},
+        {id:3,name:'Heels',price:1100,desc:'Elegant shoes that complete the outfit.',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80',comments:[]}
+      ],
+      kids: [
+        {id:1,name:'Kids Hoodie',price:650,desc:'Soft, colorful, and comfortable all day.',img:'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=80',comments:[]},
+        {id:2,name:'School Backpack',price:720,desc:'Lightweight and durable for school use.',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80',comments:[]},
+        {id:3,name:'Kids Sneakers',price:780,desc:'Easy to wear and made for everyday activity.',img:'https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=900&q=80',comments:[]}
+      ]
+    };
+
+    function toggleMenu(){
+      const d = document.getElementById('dropdown');
+      d.style.display = d.style.display === 'block' ? 'none' : 'block';
+    }
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.menu-wrap')) {
+        document.getElementById('dropdown').style.display = 'none';
+      }
+    });
+
+    function setLang(l){
+      currentLang = l;
+      document.documentElement.lang = l === 'ar' ? 'ar' : 'en';
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      toggleMenu();
+    }
+
+    function showPage(id, btn){
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.body.className = '';
+      if(id === 'men') document.body.classList.add('bg-men');
+      if(id === 'women') document.body.classList.add('bg-women');
+      if(id === 'kids') document.body.classList.add('bg-kids');
+      renderAll();
+    }
+
+    function renderGrid(cat){
+      return products[cat].map((p, i) => `
+        <div class="card">
+          <div class="thumb">
+            <img src="${p.img}" alt="${p.name}">
+            <div class="tag">${cat.toUpperCase()}</div>
+          </div>
+          <div class="content">
+            <p class="name">${p.name}</p>
+            <p class="price">${p.price} EGP</p>
+            <p class="desc">${p.desc}</p>
+            <div class="actions">
+              <button class="cart-btn" onclick='addToCart("${cat}",${i})'>إضافة للسلة</button>
+              <button class="comment-btn" onclick='addComment("${cat}",${i})'>Comment</button>
+            </div>
+            <input class="field" id="c_${cat}_${i}" placeholder="Write a comment">
+            <div class="comments" id="comments_${cat}_${i}">
+              ${p.comments.length ? p.comments.map(x => `<div>• ${x}</div>`).join('') : 'No comments yet.'}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll(){
+      document.getElementById('menGrid').innerHTML = renderGrid('men');
+      document.getElementById('womenGrid').innerHTML = renderGrid('women');
+      document.getElementById('kidsGrid').innerHTML = renderGrid('kids');
+      renderCart();
+      if(adminOpen) renderAdmin();
+    }
+
+    function addComment(cat, i){
+      const inp = document.getElementById(`c_${cat}_${i}`);
+      if(inp.value.trim()){
+        products[cat][i].comments.unshift(inp.value.trim());
+        inp.value = '';
+        renderAll();
+      }
+    }
+
+    function addToCart(cat, i){
+      cart.push({...products[cat][i], cat});
+      renderCart();
+    }
+
+    function renderCart(){
+      const el = document.getElementById('cartList');
+      if(!cart.length){
+        el.innerHTML = 'No items yet.';
+        return;
+      }
+      el.innerHTML = cart.map((x, idx) => `
+        <div class="cart-item">
+          <div>
+            <strong>${x.name}</strong>
+            <div style="color:#6b7280">${x.price} EGP</div>
+          </div>
+          <button class="danger" onclick="removeFromCart(${idx})">Remove</button>
+        </div>
+      `).join('') + `
+        <div style="padding-top:14px;font-weight:900;font-size:18px">Total: ${cart.reduce((a,b)=>a+b.price,0)} EGP</div>
+      `;
+    }
+
+    function removeFromCart(i){
+      cart.splice(i,1);
+      renderCart();
+    }
+
+    function submitOrder(){
+      const n = document.getElementById('buyerName').value.trim();
+      const p = document.getElementById('buyerPhone').value.trim();
+      if(!cart.length || !n || !p){
+        alert('Please add items, name and phone.');
+        return;
+      }
+      alert(`Order saved for ${n} / ${p} with ${cart.length} item(s).`);
+      cart = [];
+      document.getElementById('buyerName').value = '';
+      document.getElementById('buyerPhone').value = '';
+      renderCart();
+    }
+
+    function openAdminLogin(){
+      document.getElementById('loginModal').style.display = 'flex';
+    }
+
+    function closeLogin(){
+      document.getElementById('loginModal').style.display = 'none';
+      document.getElementById('adminPass').value = '';
+    }
+
+    function checkAdmin(){
+      if(document.getElementById('adminPass').value === ADMIN_PASSWORD){
+        adminOpen = true;
+        closeLogin();
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('adminSection').classList.add('active');
+        document.body.className = '';
+        renderAdmin();
+      }else{
+        alert('Wrong password');
+      }
+    }
+
+    function logoutAdmin(){
+      adminOpen = false;
+      showPage('men', document.querySelector('[data-page="men"]'));
+    }
+
+    function addProduct(){
+      const n = document.getElementById('pName').value.trim();
+      const cat = document.getElementById('pCat').value;
+      const price = +document.getElementById('pPrice').value;
+      const img = document.getElementById('pImg').value.trim();
+      const desc = document.getElementById('pDesc').value.trim();
+
+      if(!n || !price || !img){
+        alert('Fill name, price, image.');
+        return;
+      }
+
+      products[cat].push({
+        id: Date.now(),
+        name:n,
+        price,
+        desc: desc || 'No description',
+        img,
+        comments:[]
+      });
+
+      document.getElementById('pName').value = '';
+      document.getElementById('pPrice').value = '';
+      document.getElementById('pImg').value = '';
+      document.getElementById('pDesc').value = '';
+      renderAdmin();
+      renderAll();
+    }
+
+    function deleteProduct(cat, idx){
+      products[cat].splice(idx,1);
+      renderAdmin();
+      renderAll();
+    }
+
+    function renderAdmin(){
+      const el = document.getElementById('adminProducts');
+      el.innerHTML = ['men','women','kids'].map(cat => `
+        <h4 style="margin:8px 0 12px">${cat.toUpperCase()}</h4>
+        ${products[cat].map((p, i) => `
+          <div class="cart-item">
+            <div>
+              <strong>${p.name}</strong>
+              <div style="color:#6b7280">${p.price} EGP</div>
+            </div>
+            <button class="danger" onclick='deleteProduct("${cat}",${i})'>Delete</button>
+          </div>
+        `).join('')}
+      `).join('');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
